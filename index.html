@@ -1,0 +1,3347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruben Goginyan | Software &amp; Automation Engineer</title>
+  <meta name="description" content="Ruben Goginyan | Software & Automation Engineer in Limassol, Cyprus. Custom web applications, backend systems, and end-to-end automations.">
+  <meta name="theme-color" content="#0A0A0C">
+
+  <!-- Open Graph / Conference Share Metadata -->
+  <meta property="og:title" content="Ruben Goginyan | Software &amp; Automation Engineer">
+  <meta property="og:description" content="Custom web applications, backend systems, and end-to-end automations, built with production-grade reliability.">
+  <meta property="og:type" content="website">
+
+  <!-- Typography: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       Design Tokens
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+
+      --bg: #0A0A0C;
+      --surface: #121215;
+      --surface-hover: #18181D;
+      --border: #23232A;
+      --border-hover: #363642;
+
+      --text-primary: #F5F5F7;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --text-meta: #8E8E98;
+
+      --cta-bg: #F5F5F7;
+      --cta-bg-hover: #FFFFFF;
+      --cta-text: #0A0A0C;
+
+      --amber: #E5A93C;
+      --amber-subtle: rgba(229, 169, 60, 0.12);
+      --amber-border: rgba(229, 169, 60, 0.30);
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --container-max: 1020px;
+      --header-height: 60px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html {
+        scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, p, ul, ol, dl, dd, dt {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      letter-spacing: -0.03em;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Focus states (amber accent ring) */
+    :where(a, button, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 1000;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 32px;
+      }
+    }
+
+    /* ==========================================================================
+       Sticky Top Navigation Bar
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      background-color: rgba(10, 10, 12, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-block-size: 40px;
+      padding-block: 4px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding-inline: 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hover);
+      background-color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .header-actions {
+        gap: 16px;
+      }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      margin-right: 4px;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+      min-block-size: 36px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 780px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 26px;
+      min-block-size: 30px;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+    }
+
+    .btn-header-qr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-header-qr-label {
+      display: none;
+    }
+
+    @media (min-width: 440px) {
+      .btn-header-qr {
+        padding: 6px 12px;
+      }
+
+      .btn-header-qr-label {
+        display: inline;
+      }
+    }
+
+    @media (max-width: 399px) {
+      .brand-link {
+        gap: 7px;
+        font-size: 0.84375rem;
+      }
+    }
+
+    .btn-header-qr:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-header-qr svg {
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       Section Rhythm & Editorial Headers
+       ========================================================================== */
+    .section {
+      padding-block: 44px;
+    }
+
+    .section-anchor {
+      scroll-margin-top: calc(var(--header-height) + 20px);
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 60px;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 1.9375rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Hero Section ("Builder Conference Card")
+       ========================================================================== */
+    .hero {
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding-top: 64px;
+        padding-bottom: 48px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: block;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 6vw, 3.625rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      max-width: 42rem;
+      font-size: clamp(1.0625rem, 2.2vw, 1.3125rem);
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .hero-bio {
+      max-width: 42rem;
+      font-size: 0.96875rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    /* Primary Action Row (2 Buttons Only) */
+    .hero-cta-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 460px) {
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--cta-bg);
+      color: var(--cta-text);
+      border: 1px solid var(--cta-bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-bg-hover);
+      border-color: var(--cta-bg-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+    }
+
+    .btn-secondary svg {
+      color: var(--text-secondary);
+    }
+
+    .btn-secondary:hover svg {
+      color: var(--text-primary);
+    }
+
+    /* Secondary Links Row (Borderless inline links) */
+    .inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+    }
+
+    .inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-block-size: 36px;
+      padding-block: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      transition: color 0.15s ease;
+    }
+
+    .inline-link:hover {
+      color: var(--text-primary);
+    }
+
+    .inline-link:hover .inline-link-text {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--border-hover);
+    }
+
+    .inline-link--mono {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .inline-link[data-copied] {
+      color: var(--amber);
+    }
+
+    .inline-link .icon-check {
+      display: none;
+      color: var(--amber);
+    }
+
+    .inline-link[data-copied] .icon-copy {
+      display: none;
+    }
+
+    .inline-link[data-copied] .icon-check {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Proof & Context Strip (Hairline Architectural Band)
+       ========================================================================== */
+    .proof-strip-wrap {
+      padding-bottom: 12px;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 480px) {
+      .proof-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 860px) {
+      .proof-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .proof-item {
+      padding: 16px 0;
+      min-width: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-item:last-child {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 480px) and (max-width: 859px) {
+      .proof-item {
+        padding: 16px 18px;
+      }
+      .proof-item:nth-child(odd) {
+        padding-left: 0;
+        border-right: 1px solid var(--border);
+      }
+      .proof-item:nth-child(even) {
+        padding-right: 0;
+      }
+      .proof-item:nth-last-child(-n+2) {
+        border-bottom: 0;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .proof-item {
+        padding: 18px 20px;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+      }
+      .proof-item:first-child {
+        padding-left: 0;
+      }
+      .proof-item:last-child {
+        padding-right: 0;
+        border-right: 0;
+      }
+    }
+
+    .proof-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-meta);
+    }
+
+    .proof-value {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Portfolio Section (#portfolio): Flagship Product & Live Client Websites
+       ========================================================================== */
+    .flagship-card {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--amber);
+      background-color: var(--surface);
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .flagship-card {
+        padding: 28px;
+      }
+    }
+
+    .flagship-eyebrow {
+      display: block;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .flagship-title {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .flagship-pitch {
+      max-width: 52rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .flagship-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--bg);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 720px) {
+      .flagship-metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .metric-cell {
+      padding: 12px 14px;
+      min-width: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-cell:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-cell:nth-last-child(-n+2) {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 720px) {
+      .metric-cell {
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+      }
+      .metric-cell:last-child {
+        border-right: 0;
+      }
+    }
+
+    .metric-value {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+
+    .metric-desc {
+      display: block;
+      font-size: 0.78125rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 760px) {
+      .arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+    }
+
+    .arch-col-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.8125em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-primary);
+    }
+
+    /* Part B: Live Client Websites */
+    .client-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .client-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .backend-spotlight {
+      margin-top: 20px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .backend-spotlight-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .backend-spotlight-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .backend-spotlight-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--amber);
+    }
+
+    .backend-spotlight-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .backend-spotlight-desc {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .backend-spotlight-desc strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .backend-spotlight .tag-row {
+      margin-top: 2px;
+    }
+
+    .client-card {
+      min-width: 0;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .client-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--surface-hover);
+    }
+
+    .client-card-link {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .browser-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .browser-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--border-hover);
+    }
+
+    .browser-domain {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .browser-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--text-meta);
+      transition: color 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .client-card:hover .browser-arrow {
+      color: var(--amber);
+    }
+
+    .client-preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .client-preview-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .client-preview-img[hidden] {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .client-preview-img {
+        transition: transform 0.3s ease;
+      }
+
+      .client-card:hover .client-preview-img {
+        transform: scale(1.03);
+      }
+    }
+
+    .client-preview-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      background: linear-gradient(180deg, #121216 0%, #0A0A0C 100%);
+      text-align: center;
+    }
+
+    .client-preview-fallback[hidden] {
+      display: none;
+    }
+
+    .fallback-domain {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .fallback-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--amber-border);
+      background-color: var(--amber-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--amber);
+    }
+
+    .client-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .client-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+    }
+
+    .client-title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .client-desc {
+      font-size: 0.84375rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Services Section ("What I Build" - 2x2 Grid)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .card {
+      min-width: 0;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--surface-hover);
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--amber);
+    }
+
+    .service-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .service-subtitle {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bullet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 4px;
+      height: 4px;
+      border-radius: 1px;
+      background-color: var(--amber);
+    }
+
+    /* ==========================================================================
+       Selected Builds + Career Background (#experience)
+       ========================================================================== */
+    .builds-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .build-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 680px) {
+      .build-header {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+    }
+
+    .build-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .build-domain {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-meta);
+      white-space: nowrap;
+    }
+
+    .pso-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .pso-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .pso-row {
+        grid-template-columns: 112px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+
+    .pso-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-meta);
+    }
+
+    .pso-text {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .pso-outcome {
+      color: var(--text-primary);
+    }
+
+    .metric-highlight {
+      color: var(--amber);
+      font-weight: 500;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .mono-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    /* Part B: Compact Career Background */
+    .subsection-heading {
+      font-size: 0.8125rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-meta);
+      margin-bottom: 12px;
+    }
+
+    .subsection-note {
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: -6px;
+      margin-bottom: 16px;
+    }
+
+    .text-link {
+      color: var(--amber);
+      font-family: var(--font-mono);
+      font-size: 0.84375rem;
+      font-weight: 500;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .career-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .career-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .career-row {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+    }
+
+    .career-role {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .career-role strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .career-date {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--text-meta);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Technical Expertise (4-Row Horizontal Layout)
+       ========================================================================== */
+    .stack-rows {
+      border-top: 1px solid var(--border);
+    }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 720px) {
+      .stack-row {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+    }
+
+    .stack-category {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding-top: 4px;
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--text-primary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .stack-pill:hover {
+      border-color: var(--border-hover);
+      background-color: var(--surface-hover);
+    }
+
+    /* ==========================================================================
+       About Me Section (#about)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 760px) {
+      .about-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+    }
+
+    .about-heading-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .about-prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 680px) {
+      .about-meta {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .about-meta-item {
+      min-width: 0;
+    }
+
+    .about-meta-label {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    .about-meta-value {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Closing Footer Strip (Single-Row Desktop)
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 36px;
+      padding-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-top: 44px;
+        padding-bottom: 48px;
+      }
+    }
+
+    .footer-closing-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-bottom: 32px;
+    }
+
+    @media (min-width: 860px) {
+      .footer-closing-strip {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+    }
+
+    .footer-title {
+      font-size: clamp(1.1875rem, 2.4vw, 1.375rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (min-width: 860px) {
+      .footer-actions {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+    }
+
+    .footer-actions .btn {
+      min-block-size: 40px;
+      padding: 8px 13px;
+      font-size: 0.84375rem;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8125rem;
+      color: var(--text-meta);
+    }
+
+    @media (min-width: 640px) {
+      .footer-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-meta-mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    /* ==========================================================================
+       QR Share Modal (<dialog>)
+       ========================================================================== */
+    dialog#qr-modal {
+      margin: auto;
+      padding: 0;
+      width: min(calc(100vw - 32px), 380px);
+      max-height: calc(100dvh - 32px);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+    }
+
+    dialog#qr-modal:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog#qr-modal::backdrop {
+      background-color: rgba(10, 10, 12, 0.80);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      dialog#qr-modal[open] {
+        animation: modal-in 0.16s ease-out;
+      }
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-inner {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .modal-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background-color: var(--surface-hover);
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .qr-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      background-color: #FFFFFF;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-frame canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .qr-fallback {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-hover);
+      background-color: var(--bg);
+      text-align: left;
+    }
+
+    .qr-fallback[hidden],
+    .qr-frame[hidden] {
+      display: none;
+    }
+
+    .qr-fallback-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-meta);
+    }
+
+    .qr-fallback-url {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--amber);
+      overflow-wrap: anywhere;
+    }
+
+    .modal-caption {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .modal-actions .btn {
+      flex: 1 1 130px;
+      min-block-size: 42px;
+      font-size: 0.875rem;
+    }
+
+    .modal-copy-btn .icon-check {
+      display: none;
+      color: var(--amber);
+    }
+
+    .modal-copy-btn[data-copied] {
+      border-color: var(--amber-border);
+      background-color: var(--amber-subtle);
+    }
+
+    .modal-copy-btn[data-copied] .icon-copy {
+      display: none;
+    }
+
+    .modal-copy-btn[data-copied] .icon-check {
+      display: block;
+    }
+
+    .modal-status {
+      min-height: 20px;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       Clipboard Toast Notification
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      inset-block-end: 20px;
+      inset-inline: 16px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    .toast {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: min(calc(100vw - 32px), 360px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      background-color: var(--surface-hover);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      pointer-events: auto;
+    }
+
+    .toast[popover] {
+      inset: auto;
+      inset-block-end: 24px;
+      inset-inline: 16px;
+      margin-inline: auto;
+      width: fit-content;
+      max-width: min(calc(100vw - 32px), 360px);
+    }
+
+    .toast[popover]:is(:popover-open, .\:popover-open),
+    .toast.is-visible {
+      display: inline-flex;
+    }
+
+    .toast-icon {
+      color: var(--amber);
+    }
+
+    .toast-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 26px;
+      min-block-size: 26px;
+      border-radius: 999px;
+      color: var(--text-meta);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toast-close:hover {
+      color: var(--text-primary);
+      background-color: var(--surface);
+    }
+
+    @media (forced-colors: active) {
+      .card,
+      .flagship-card,
+      .client-card,
+      .backend-spotlight,
+      .lang-switch,
+      .proof-strip,
+      .btn,
+      .mono-pill,
+      .stack-pill,
+      dialog#qr-modal,
+      .toast {
+        border: 1px solid ButtonText;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Ruben Goginyan - Back to top" data-i18n-aria="nav.brandAria">
+        <span class="brand-badge" aria-hidden="true">RG</span>
+        <span>Ruben Goginyan</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary" data-i18n-aria="nav.aria">
+          <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#experience" data-i18n="nav.experience">Experience</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang.groupAria">
+          <button type="button" class="lang-btn" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="el" lang="el" aria-label="Ελληνικά" aria-pressed="false">EL</button>
+          <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        </div>
+
+        <button type="button" class="btn-header-qr" data-open-qr aria-label="Share QR" data-i18n-aria="nav.shareQr">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3z"/>
+            <path d="M20 14v3h-3"/>
+            <path d="M14 20h7"/>
+            <path d="M20 20v-1"/>
+          </svg>
+          <span class="btn-header-qr-label" data-i18n="nav.shareQr">Share QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Section ("Builder Conference Card") -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <span class="hero-eyebrow" data-i18n="hero.eyebrow">AVAILABLE FOR CUSTOM BUILDS &amp; AUTOMATION CONSULTING</span>
+
+        <h1 id="hero-heading" class="hero-title" data-config-name>Ruben Goginyan</h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Custom web applications, backend systems, and end-to-end automations, built with production-grade reliability.
+        </p>
+
+        <p class="hero-bio" data-i18n="hero.bio">
+          Software and Automation Engineer with experience across banking infrastructure, high-traffic gaming platforms, and real-time hardware-software systems. I build custom software from scratch and eliminate operational bottlenecks.
+        </p>
+
+        <!-- Primary Action Row (2 buttons only) -->
+        <div class="hero-cta-row">
+          <a href="https://wa.me/35799429806" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-config-whatsapp>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+              <path d="M9.5 7.8c.3 0 .6.2.8.5l.8 1.4c.2.3.1.7-.1 1l-.7.8a5.5 5.5 0 0 0 2.2 2.2l.8-.7c.3-.2.7-.3 1-.1l1.4.8c.3.2.5.5.5.8v.9c0 .7-.6 1.2-1.3 1.2-4.1-.3-7.3-3.5-7.6-7.6 0-.7.5-1.3 1.2-1.3h1z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span data-i18n="hero.ctaWhatsapp">Message on WhatsApp</span>
+          </a>
+
+          <button type="button" class="btn btn-secondary" data-download-vcf>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M19 8v6"/>
+              <path d="M22 11h-6"/>
+            </svg>
+            <span data-i18n="hero.ctaVcf">Save Contact (.vcf)</span>
+          </button>
+        </div>
+
+        <!-- Secondary Links Row (Borderless inline links) -->
+        <div class="inline-links">
+          <a href="https://www.linkedin.com/in/ruben-goginyan-462756232/" target="_blank" rel="noopener noreferrer" class="inline-link" data-config-linkedin>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+            <span class="inline-link-text">LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/Ruben0920" target="_blank" rel="noopener noreferrer" class="inline-link" data-config-github>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+            <span class="inline-link-text">GitHub</span>
+          </a>
+
+          <button type="button" class="inline-link inline-link--mono" data-copy-email aria-label="Copy email address goginyan.ruben@gmail.com">
+            <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span class="inline-link-text" data-config-email-text>goginyan.ruben@gmail.com</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof & Context Strip -->
+    <section class="proof-strip-wrap" aria-label="Engineering Overview" data-i18n-aria="proof.aria">
+      <div class="container">
+        <div class="proof-strip">
+          <div class="proof-item">
+            <span class="proof-label" data-i18n="proof.domainsLabel">Domains</span>
+            <p class="proof-value" data-i18n="proof.domainsValue">Banking &middot; High-Traffic Gaming &middot; Intelligence Systems</p>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label" data-i18n="proof.stackLabel">Core Stack</span>
+            <p class="proof-value">Python (Django / Flask / FastAPI) &middot; Java (Spring / Hibernate) &middot; TypeScript (React / Angular / NextJS)</p>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label" data-i18n="proof.langLabel">Languages (Fluent)</span>
+            <p class="proof-value" data-i18n="proof.langValue">English &middot; Russian &middot; Armenian &middot; Greek</p>
+          </div>
+          <div class="proof-item">
+            <span class="proof-label" data-i18n="proof.baseLabel">Base</span>
+            <p class="proof-value" data-i18n="proof.baseValue">Limassol, Cyprus (EU / Remote)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product & Client Websites -->
+    <section id="portfolio" class="section section-anchor" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="portfolio.eyebrow">Portfolio</span>
+          <h2 id="portfolio-heading" class="section-title" data-i18n="portfolio.title">Featured Product &amp; Client Websites</h2>
+        </div>
+
+        <!-- Part A: Flagship B2B Product: Nereus Labs -->
+        <article class="flagship-card" aria-labelledby="nereus-title">
+          <span class="flagship-eyebrow" data-i18n="nereus.eyebrow">FLAGSHIP B2B PRODUCT &middot; FINTECH &amp; AI</span>
+          <h3 id="nereus-title" class="flagship-title" data-i18n="nereus.title">Nereus Labs: MT5 Brokerage Operations &amp; AI Suite</h3>
+          <p class="flagship-pitch" data-i18n="nereus.pitch">
+            Self-hosted, single-tenant monitoring and multi-agent AI operations control plane for live MetaTrader 5 brokerages, eliminating silent feed drops, bridge flaps, and manual desk work.
+          </p>
+
+          <div class="flagship-metrics" aria-label="Nereus Labs key metrics" data-i18n-aria="nereus.metricsAria">
+            <div class="metric-cell">
+              <span class="metric-value" data-i18n="nereus.m1Val">5-sec</span>
+              <span class="metric-desc" data-i18n="nereus.m1Desc">Live Telemetry Polling</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value" data-i18n="nereus.m2Val">Zero Noise</span>
+              <span class="metric-desc" data-i18n="nereus.m2Desc">7-Day Session &amp; Holiday Profiling</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value">100%</span>
+              <span class="metric-desc" data-i18n="nereus.m3Desc">Single-Tenant Broker-Hosted</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-value" data-i18n="nereus.m4Val">RBAC + Human Gate</span>
+              <span class="metric-desc" data-i18n="nereus.m4Desc">Guarded MT5 Actions</span>
+            </div>
+          </div>
+
+          <div class="arch-grid">
+            <div>
+              <h4 class="arch-col-title" data-i18n="nereus.nyxTitle">Nyx (Windows MT5 Server Sentinel)</h4>
+              <ul class="bullet-list">
+                <li data-i18n-html="nereus.nyxB1">Connects via official MT5 Manager API (<code class="inline-code">Nyx.exe</code> + self-healing <code class="inline-code">NyxWatchdog.exe</code>).</li>
+                <li data-i18n="nereus.nyxB2">Detects silent quote stalls, PrimeXM/Centroid/OneZero/YourBourse/Brokeree bridge flaps, and deal or server-log tampering with instant Telegram routing.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="arch-col-title" data-i18n="nereus.olympusTitle">Olympus (Self-Hosted AI Operations Hub)</h4>
+              <ul class="bullet-list">
+                <li data-i18n-html="nereus.olympusB1">Unified React operator cockpit powered by a 6-agent AI specialist team (natural-language desk queries, <code class="inline-code">pgvector</code> SOP search, config drift audits, and scheduled Excel/CSV reporting).</li>
+                <li data-i18n="nereus.olympusB2">Strict governance: read-only AI reasoning separated from secrets, with mandatory human confirmation before any live MT5 change.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tag-row" aria-label="Nereus Labs technology stack">
+            <span class="mono-pill">MT5 Manager API</span>
+            <span class="mono-pill">PostgreSQL + pgvector</span>
+            <span class="mono-pill">RabbitMQ</span>
+            <span class="mono-pill">React</span>
+            <span class="mono-pill">Express</span>
+            <span class="mono-pill">PocketBase</span>
+            <span class="mono-pill">Nginx</span>
+            <span class="mono-pill">Windows / Ubuntu</span>
+          </div>
+        </article>
+
+        <!-- Part B: Live Client Websites -->
+        <h3 class="subsection-heading" data-i18n="clients.heading">Live Client Websites</h3>
+        <p class="subsection-note" data-i18n-html="clients.collabNote">
+          Web projects delivered in collaboration with <a href="https://balian.cy" target="_blank" rel="noopener noreferrer" class="text-link">balian.cy <span aria-hidden="true">&#8599;</span></a> (Limassol web design &amp; development studio).
+        </p>
+        <div class="client-grid">
+          <article class="client-card">
+            <a href="https://pitbullwear.eu" target="_blank" rel="noopener noreferrer" class="client-card-link" aria-label="Pitbull Wear - pitbullwear.eu (opens in new tab)">
+              <div class="browser-bar">
+                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="browser-domain">pitbullwear.eu</span>
+                <span class="browser-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <div class="client-preview">
+                <img
+                  src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fpitbullwear.eu?w=1000"
+                  alt="Live preview of pitbullwear.eu e-commerce storefront"
+                  width="1000"
+                  height="625"
+                  loading="lazy"
+                  decoding="async"
+                  class="client-preview-img"
+                  data-preview-img
+                >
+                <div class="client-preview-fallback" hidden>
+                  <span class="fallback-domain">pitbullwear.eu</span>
+                  <span class="fallback-badge" data-i18n="clients.fallbackBadge">Visit Live Site &#8599;</span>
+                </div>
+              </div>
+              <div class="client-body">
+                <span class="client-tag" data-i18n="clients.pitbullTag">E-Commerce &middot; Brand Storefront</span>
+                <h4 class="client-title">Pitbull Wear</h4>
+                <p class="client-desc" data-i18n="clients.pitbullDesc">Custom e-commerce storefront and product catalog built for fast mobile browsing and conversion.</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="client-card">
+            <a href="https://alb23.ch" target="_blank" rel="noopener noreferrer" class="client-card-link" aria-label="ALB 23 - alb23.ch (opens in new tab)">
+              <div class="browser-bar">
+                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="browser-domain">alb23.ch</span>
+                <span class="browser-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <div class="client-preview">
+                <img
+                  src="https://s0.wp.com/mshots/v1/https%3A%2F%2Falb23.ch?w=1000"
+                  alt="Live preview of alb23.ch corporate website"
+                  width="1000"
+                  height="625"
+                  loading="lazy"
+                  decoding="async"
+                  class="client-preview-img"
+                  data-preview-img
+                >
+                <div class="client-preview-fallback" hidden>
+                  <span class="fallback-domain">alb23.ch</span>
+                  <span class="fallback-badge" data-i18n="clients.fallbackBadge">Visit Live Site &#8599;</span>
+                </div>
+              </div>
+              <div class="client-body">
+                <span class="client-tag" data-i18n="clients.albTag">Corporate &middot; Switzerland</span>
+                <h4 class="client-title">ALB 23</h4>
+                <p class="client-desc" data-i18n="clients.albDesc">Modern commercial web presence engineered for clean presentation, responsiveness, and reliability.</p>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <aside class="backend-spotlight" aria-label="2go.cy Backend Architecture">
+          <div class="backend-spotlight-top">
+            <h4 class="backend-spotlight-title" data-i18n="twoGo.title">Full Backend Architecture: 2GO Multi-Tenant Platform</h4>
+            <a href="https://2go.cy" target="_blank" rel="noopener noreferrer" class="backend-spotlight-link">2go.cy <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <p class="backend-spotlight-desc" data-i18n-html="twoGo.desc">
+            Engineered all backend systems for <strong>2go.cy</strong>, delivering complete multi-tenant isolation and Role-Based Access Control (Platform Owner, Tenant Admin, Vendor, and Customer roles, staff permissions, and audit trails) alongside end-to-end payment processing (online checkout, platform fee &amp; commission logic, refund workflows, vendor payout ledgers, and real-time order/QR fulfillment).
+          </p>
+          <div class="tag-row" aria-label="2go.cy backend capabilities">
+            <span class="mono-pill" data-i18n="twoGo.t1">Complete RBAC &amp; Tenant Isolation</span>
+            <span class="mono-pill" data-i18n="twoGo.t2">Payment &amp; Refund Processing</span>
+            <span class="mono-pill" data-i18n="twoGo.t3">Real-Time Order &amp; QR APIs</span>
+            <span class="mono-pill" data-i18n="twoGo.t4">Financial Ledgers &amp; Webhooks</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section section-anchor" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="services.eyebrow">Services</span>
+          <h2 id="services-heading" class="section-title" data-i18n="services.title">What I Build</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/>
+                <line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/>
+                <line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.s1Title">Workflow &amp; QA Automations</h3>
+            <p class="service-subtitle" data-i18n="services.s1Sub">Eliminate manual bottlenecks and brittle releases.</p>
+            <ul class="bullet-list">
+              <li data-i18n="services.s1B1">Custom browser and web process automation using Playwright and Python.</li>
+              <li data-i18n="services.s1B2">Containerized E2E API and UI test suites integrated into Jenkins and Git CI/CD pipelines.</li>
+              <li data-i18n="services.s1B3">Automated stress-testing harnesses to isolate latency and ingestion bottlenecks before release.</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M3 9h18"/>
+                <path d="M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.s2Title">Custom Web Apps &amp; Internal Portals</h3>
+            <p class="service-subtitle" data-i18n="services.s2Sub">Fast, maintainable interfaces built from scratch. No generic templates.</p>
+            <ul class="bullet-list">
+              <li data-i18n="services.s2B1">Custom operational dashboards, client portals, and web apps in React, Angular, and TypeScript.</li>
+              <li data-i18n="services.s2B2">Legacy web module modernization and frontend API optimization without disrupting live uptime.</li>
+              <li data-i18n="services.s2B3">Full-stack delivery from system flowcharts and API contracts to containerized deployment.</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="7" rx="1"/>
+                <rect x="2" y="14" width="20" height="7" rx="1"/>
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.s3Title">Backend Systems &amp; Technical Audits</h3>
+            <p class="service-subtitle" data-i18n="services.s3Sub">High-availability services designed for real-world scale.</p>
+            <ul class="bullet-list">
+              <li data-i18n="services.s3B1">Asynchronous Python (Django, Flask, Daphne ASGI) and Java (Spring Boot) REST &amp; WebSocket APIs.</li>
+              <li data-i18n="services.s3B2">Event-driven messaging and distributed architecture using Redis Sentinel and RabbitMQ.</li>
+              <li data-i18n="services.s3B3">Deep Python/Java code audits covering concurrency, fault tolerance, and SQL query performance.</li>
+            </ul>
+          </article>
+
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="services.s4Title">AI / &ldquo;Vibe-Code&rdquo; to Production Rescue</h3>
+            <p class="service-subtitle" data-i18n="services.s4Sub">Turn fragile AI-generated prototypes into secure, maintainable production software.</p>
+            <ul class="bullet-list">
+              <li data-i18n="services.s4B1">Untangle brittle, AI-written codebases (Cursor, Lovable, Bolt, v0) by refactoring architecture, state management, and database schemas.</li>
+              <li data-i18n="services.s4B2">Eliminate security holes, hardcoded secrets, race conditions, and silent error handling before launch.</li>
+              <li data-i18n="services.s4B3">Add automated test coverage, Docker containerization, and CI/CD pipelines so your team can ship safely without breaking the app.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Builds & Career Background -->
+    <section id="experience" class="section section-anchor" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="exp.eyebrow">Selected Builds</span>
+          <h2 id="experience-heading" class="section-title" data-i18n="exp.title">Production Systems &amp; Outcomes</h2>
+        </div>
+
+        <!-- Part A: Selected Builds (Problem -> System -> Outcome) -->
+        <div class="builds-stack">
+          <article class="card">
+            <div class="build-header">
+              <h3 class="build-title" data-i18n="exp.b1Title">CI/CD Parallelization &amp; Hardware Validation Harness</h3>
+              <span class="build-domain" data-i18n="exp.b1Domain">Intelligence Systems (Cognyte)</span>
+            </div>
+            <dl class="pso-list">
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblProblem">Problem</dt>
+                <dd class="pso-text" data-i18n="exp.b1Problem">Slow 45-minute regression cycles and manual validation bottlenecks across distributed data ingestion pipelines.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblSystem">System Built</dt>
+                <dd class="pso-text" data-i18n="exp.b1System">Modular Python validation harnesses, automated peak-load stress-testing loops, and parallelized Jenkins CI/CD release-gating workflows.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblOutcome">Outcome</dt>
+                <dd class="pso-text pso-outcome" data-i18n-html="exp.b1Outcome">Cut suite verification runtime from <span class="metric-highlight">~45 min to under 20 min</span> and isolated latency bottlenecks ahead of release milestones.</dd>
+              </div>
+            </dl>
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="mono-pill">Python</span>
+              <span class="mono-pill">Linux</span>
+              <span class="mono-pill">Jenkins</span>
+              <span class="mono-pill">CI/CD</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="build-header">
+              <h3 class="build-title" data-i18n="exp.b2Title">High-Availability Banking Microservices &amp; Diagnostic Client</h3>
+              <span class="build-domain" data-i18n="exp.b2Domain">Banking Infrastructure (NCR Atleos)</span>
+            </div>
+            <dl class="pso-list">
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblProblem">Problem</dt>
+                <dd class="pso-text" data-i18n="exp.b2Problem">Real-time branch transaction workflows and distributed ATM fleets required higher horizontal scalability and faster incident triage.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblSystem">System Built</dt>
+                <dd class="pso-text" data-i18n="exp.b2System">Asynchronous Python (Django, Daphne ASGI) microservices, an active-active Redis Sentinel migration PoC replacing RabbitMQ, and a real-time ATM diagnostic troubleshooting client.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblOutcome">Outcome</dt>
+                <dd class="pso-text pso-outcome" data-i18n-html="exp.b2Outcome">Established an <span class="metric-highlight">active-active horizontal scaling blueprint</span> and streamlined root-cause triage across distributed fleets.</dd>
+              </div>
+            </dl>
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="mono-pill">Python</span>
+              <span class="mono-pill">Django</span>
+              <span class="mono-pill">Daphne ASGI</span>
+              <span class="mono-pill">Redis Sentinel</span>
+              <span class="mono-pill">Angular</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="build-header">
+              <h3 class="build-title" data-i18n="exp.b3Title">Distributed E2E API &amp; Web Automation Platform</h3>
+              <span class="build-domain" data-i18n="exp.b3Domain">High-Traffic Gaming (SkillOnNet)</span>
+            </div>
+            <dl class="pso-list">
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblProblem">Problem</dt>
+                <dd class="pso-text" data-i18n="exp.b3Problem">High-frequency deployments across high-traffic platforms required reliable automated pre-release verification.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblSystem">System Built</dt>
+                <dd class="pso-text" data-i18n="exp.b3System">Containerized end-to-end API and browser validation suites integrated directly into Jenkins CI/CD pipelines.</dd>
+              </div>
+              <div class="pso-row">
+                <dt class="pso-label" data-i18n="exp.lblOutcome">Outcome</dt>
+                <dd class="pso-text pso-outcome" data-i18n-html="exp.b3Outcome">Enabled <span class="metric-highlight">multiple daily production deployments</span> with automated sanity and regression coverage.</dd>
+              </div>
+            </dl>
+            <div class="tag-row" aria-label="Technologies used">
+              <span class="mono-pill">Java</span>
+              <span class="mono-pill">Spring Boot</span>
+              <span class="mono-pill">Playwright</span>
+              <span class="mono-pill">Docker</span>
+              <span class="mono-pill">Jenkins</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: Career Background (Compact 4-row border-separated list) -->
+        <h3 class="subsection-heading" data-i18n="exp.careerHeading">Career Background</h3>
+        <ul class="career-list">
+          <li class="career-row">
+            <span class="career-role"><strong>Software &amp; Automation Systems Engineer</strong> &middot; Cognyte</span>
+            <span class="career-date" data-i18n="exp.d1">Sep 2026 &ndash; Present</span>
+          </li>
+          <li class="career-row">
+            <span class="career-role"><strong>AI Technical Evaluator (Contract)</strong> &middot; AfterQuery &amp; SuperAnnotate</span>
+            <span class="career-date" data-i18n="exp.d2">Jan 2025 &ndash; Present</span>
+          </li>
+          <li class="career-row">
+            <span class="career-role"><strong>Backend Automation Engineer</strong> &middot; SkillOnNet</span>
+            <span class="career-date" data-i18n="exp.d3">Jun 2025 &ndash; Aug 2026</span>
+          </li>
+          <li class="career-row">
+            <span class="career-role"><strong>Full Stack Software Engineer (Python)</strong> &middot; NCR Atleos</span>
+            <span class="career-date" data-i18n="exp.d4">Jun 2023 &ndash; Jul 2024</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Technical Expertise (Compact 4-row horizontal layout) -->
+    <section id="stack" class="section section-anchor" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow" data-i18n="stack.eyebrow">Stack</span>
+          <h2 id="stack-heading" class="section-title" data-i18n="stack.title">Technical Expertise</h2>
+        </div>
+
+        <div class="stack-rows">
+          <div class="stack-row">
+            <h3 class="stack-category" data-i18n="stack.cat1">Languages &amp; Core</h3>
+            <ul class="stack-pills">
+              <li class="stack-pill">Python (asyncio, typing, pytest)</li>
+              <li class="stack-pill">Java</li>
+              <li class="stack-pill">TypeScript</li>
+              <li class="stack-pill">JavaScript</li>
+              <li class="stack-pill">C/C++</li>
+            </ul>
+          </div>
+
+          <div class="stack-row">
+            <h3 class="stack-category" data-i18n="stack.cat2">Backend &amp; Data</h3>
+            <ul class="stack-pills">
+              <li class="stack-pill">Django</li>
+              <li class="stack-pill">Flask</li>
+              <li class="stack-pill">FastAPI</li>
+              <li class="stack-pill">Daphne (ASGI)</li>
+              <li class="stack-pill">Spring Boot</li>
+              <li class="stack-pill">Hibernate</li>
+              <li class="stack-pill">PostgreSQL</li>
+              <li class="stack-pill">MSSQL</li>
+              <li class="stack-pill">Redis Sentinel</li>
+              <li class="stack-pill">RabbitMQ</li>
+              <li class="stack-pill">REST &amp; WebSockets</li>
+            </ul>
+          </div>
+
+          <div class="stack-row">
+            <h3 class="stack-category" data-i18n="stack.cat3">Infrastructure &amp; Automation</h3>
+            <ul class="stack-pills">
+              <li class="stack-pill">Docker</li>
+              <li class="stack-pill">Jenkins</li>
+              <li class="stack-pill">Git CI/CD</li>
+              <li class="stack-pill">Linux</li>
+              <li class="stack-pill">Playwright</li>
+              <li class="stack-pill">Maven</li>
+            </ul>
+          </div>
+
+          <div class="stack-row">
+            <h3 class="stack-category" data-i18n="stack.cat4">Frontend</h3>
+            <ul class="stack-pills">
+              <li class="stack-pill">React</li>
+              <li class="stack-pill">Angular</li>
+              <li class="stack-pill">Next.js</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section section-anchor" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-heading-col">
+            <span class="section-eyebrow" data-i18n="about.eyebrow">About</span>
+            <h2 id="about-heading" class="section-title" data-i18n="about.title">Beyond the Stack</h2>
+          </div>
+
+          <div>
+            <div class="about-prose">
+              <p data-i18n="about.p1">
+                Outside of shipping production systems, I have spent the last 9 years teaching Mathematics, Physics, and Computer Science, running my own online school on Discord for students preparing for international exams, university admissions, and technical interviews. Teaching forces you to understand systems from first principles, which is the same way I approach software architecture and explaining technical trade-offs to non-technical teams.
+              </p>
+              <p data-i18n-html="about.p2">
+                I also actively work with <strong>AfterQuery</strong> and <strong>SuperAnnotate</strong> as a technical evaluator, auditing production-grade Python and Java code for frontier AI models. In my spare time, I still enjoy sharpening my fundamentals by working through algorithmic and data-structure problems by hand (LeetCode) without AI assistance.
+              </p>
+            </div>
+
+            <div class="about-meta">
+              <div class="about-meta-item">
+                <span class="about-meta-label" data-i18n="about.m1Label">Teaching</span>
+                <p class="about-meta-value" data-i18n="about.m1Value">9 Years &middot; Math, Physics &amp; CS (Discord School)</p>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label" data-i18n="about.m2Label">AI Auditing</span>
+                <p class="about-meta-value" data-i18n="about.m2Value">Active Technical Evaluator &middot; AfterQuery &amp; SuperAnnotate</p>
+              </div>
+              <div class="about-meta-item">
+                <span class="about-meta-label" data-i18n="about.m3Label">Craft</span>
+                <p class="about-meta-value" data-i18n="about.m3Value">Hands-On Algorithmic Problem Solving</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Closing Footer Strip -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-closing-strip">
+        <h2 class="footer-title" data-i18n="footer.title">Have a system to build or automate?</h2>
+
+        <div class="footer-actions">
+          <a href="https://wa.me/35799429806" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-config-whatsapp>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+              <path d="M9.5 7.8c.3 0 .6.2.8.5l.8 1.4c.2.3.1.7-.1 1l-.7.8a5.5 5.5 0 0 0 2.2 2.2l.8-.7c.3-.2.7-.3 1-.1l1.4.8c.3.2.5.5.5.8v.9c0 .7-.6 1.2-1.3 1.2-4.1-.3-7.3-3.5-7.6-7.6 0-.7.5-1.3 1.2-1.3h1z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+
+          <button type="button" class="btn btn-secondary" data-copy-email>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span data-i18n="footer.copyEmail">Copy Email</span>
+          </button>
+
+          <a href="tel:+35799429806" class="btn btn-secondary" data-config-phone aria-label="Call +357 99 429806">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span data-i18n="footer.call">Call</span>
+          </a>
+
+          <button type="button" class="btn btn-secondary" data-download-vcf>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M19 8v6"/>
+              <path d="M22 11h-6"/>
+            </svg>
+            <span data-i18n="footer.saveContact">Save Contact</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span data-i18n="footer.degree">BSc Computer Science, University of Cyprus</span>
+        <span class="footer-meta-mono">&copy; 2026 <span data-config-name>Ruben Goginyan</span> &middot; <span data-config-location data-i18n="footer.location">Limassol, Cyprus</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Conference QR Share Modal -->
+  <dialog id="qr-modal" closedby="any" aria-labelledby="qr-modal-title">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <h1 id="qr-modal-title" class="modal-title" data-i18n="modal.title">Conference Share Card</h1>
+        <form method="dialog">
+          <button type="submit" class="modal-close" aria-label="Close modal" data-i18n-aria="modal.closeAria" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div id="qr-frame" class="qr-frame">
+        <canvas id="qr-canvas" width="220" height="220" aria-label="QR code linking to Ruben Goginyan's digital conference card"></canvas>
+      </div>
+
+      <div id="qr-fallback" class="qr-fallback" hidden>
+        <span class="qr-fallback-label" data-i18n="modal.fallbackLabel">Offline fallback: share this URL directly:</span>
+        <code id="qr-fallback-url" class="qr-fallback-url"></code>
+      </div>
+
+      <p class="modal-caption" data-i18n-html="modal.caption">Scan to open <span data-config-name>Ruben Goginyan</span>'s card</p>
+
+      <div class="modal-actions">
+        <button type="button" id="modal-copy-link-btn" class="btn btn-secondary modal-copy-btn">
+          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <span id="modal-copy-label" data-i18n="modal.copyLink">Copy Link</span>
+        </button>
+
+        <button type="button" id="modal-web-share-btn" class="btn btn-primary" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span data-i18n="modal.share">Share</span>
+        </button>
+      </div>
+
+      <p id="modal-status" class="modal-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-region" role="region" aria-label="Notifications" data-i18n-aria="toast.regionAria">
+    <div id="toast" class="toast">
+      <svg class="toast-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      <span id="toast-message"></span>
+      <button type="button" id="toast-close-btn" class="toast-close" aria-label="Dismiss notification" data-i18n-aria="toast.dismissAria">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="sr-announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    const CONTACT_CONFIG = {
+      fullName: "Ruben Goginyan",
+      title: "Software & Automation Engineer",
+      location: "Limassol, Cyprus",
+      email: "goginyan.ruben@gmail.com",
+      phone: "+357 99 429806",
+      whatsappUrl: "https://wa.me/35799429806",
+      linkedinUrl: "https://www.linkedin.com/in/ruben-goginyan-462756232/",
+      githubUrl: "https://github.com/Ruben0920",
+      websiteUrl: "" // Defaults to window.location.href if empty
+    };
+
+    (() => {
+      const getShareUrl = () => CONTACT_CONFIG.websiteUrl || window.location.href;
+      const getTelHref = (phone) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+      /* --------------------------------------------------------------------
+         1. Multilingual Dictionary (EN / EL / RU) & Config Hydration
+         -------------------------------------------------------------------- */
+      const TRANSLATIONS = {
+        en: {
+          pageTitle: "Ruben Goginyan | Software & Automation Engineer",
+          pageDesc: "Ruben Goginyan | Software & Automation Engineer in Limassol, Cyprus. Custom web applications, backend systems, and end-to-end automations.",
+          skipLink: "Skip to main content",
+          "lang.groupAria": "Language",
+          "nav.brandAria": "Ruben Goginyan - Back to top",
+          "nav.aria": "Primary",
+          "nav.portfolio": "Portfolio",
+          "nav.services": "Services",
+          "nav.experience": "Experience",
+          "nav.about": "About",
+          "nav.shareQr": "Share QR",
+          "hero.eyebrow": "AVAILABLE FOR CUSTOM BUILDS & AUTOMATION CONSULTING",
+          "hero.subtitle": "Custom web applications, backend systems, and end-to-end automations, built with production-grade reliability.",
+          "hero.bio": "Software and Automation Engineer with experience across banking infrastructure, high-traffic gaming platforms, and real-time hardware-software systems. I build custom software from scratch and eliminate operational bottlenecks.",
+          "hero.ctaWhatsapp": "Message on WhatsApp",
+          "hero.ctaVcf": "Save Contact (.vcf)",
+          "proof.aria": "Engineering Overview",
+          "proof.domainsLabel": "Domains",
+          "proof.domainsValue": "Banking \u00B7 High-Traffic Gaming \u00B7 Intelligence Systems",
+          "proof.stackLabel": "Core Stack",
+          "proof.langLabel": "Languages (Fluent)",
+          "proof.langValue": "English \u00B7 Russian \u00B7 Armenian \u00B7 Greek",
+          "proof.baseLabel": "Base",
+          "proof.baseValue": "Limassol, Cyprus (EU / Remote)",
+          "portfolio.eyebrow": "Portfolio",
+          "portfolio.title": "Featured Product & Client Websites",
+          "nereus.eyebrow": "FLAGSHIP B2B PRODUCT \u00B7 FINTECH & AI",
+          "nereus.title": "Nereus Labs: MT5 Brokerage Operations & AI Suite",
+          "nereus.pitch": "Self-hosted, single-tenant monitoring and multi-agent AI operations control plane for live MetaTrader 5 brokerages, eliminating silent feed drops, bridge flaps, and manual desk work.",
+          "nereus.metricsAria": "Nereus Labs key metrics",
+          "nereus.m1Val": "5-sec",
+          "nereus.m1Desc": "Live Telemetry Polling",
+          "nereus.m2Val": "Zero Noise",
+          "nereus.m2Desc": "7-Day Session & Holiday Profiling",
+          "nereus.m3Desc": "Single-Tenant Broker-Hosted",
+          "nereus.m4Val": "RBAC + Human Gate",
+          "nereus.m4Desc": "Guarded MT5 Actions",
+          "nereus.nyxTitle": "Nyx (Windows MT5 Server Sentinel)",
+          "nereus.nyxB1": "Connects via official MT5 Manager API (<code class=\"inline-code\">Nyx.exe</code> + self-healing <code class=\"inline-code\">NyxWatchdog.exe</code>).",
+          "nereus.nyxB2": "Detects silent quote stalls, PrimeXM/Centroid/OneZero/YourBourse/Brokeree bridge flaps, and deal or server-log tampering with instant Telegram routing.",
+          "nereus.olympusTitle": "Olympus (Self-Hosted AI Operations Hub)",
+          "nereus.olympusB1": "Unified React operator cockpit powered by a 6-agent AI specialist team (natural-language desk queries, <code class=\"inline-code\">pgvector</code> SOP search, config drift audits, and scheduled Excel/CSV reporting).",
+          "nereus.olympusB2": "Strict governance: read-only AI reasoning separated from secrets, with mandatory human confirmation before any live MT5 change.",
+          "clients.heading": "Live Client Websites",
+          "clients.collabNote": "Web projects delivered in collaboration with <a href=\"https://balian.cy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-link\">balian.cy <span aria-hidden=\"true\">\u2197</span></a> (Limassol web design &amp; development studio).",
+          "clients.fallbackBadge": "Visit Live Site \u2197",
+          "clients.pitbullTag": "E-Commerce \u00B7 Brand Storefront",
+          "clients.pitbullDesc": "Custom e-commerce storefront and product catalog built for fast mobile browsing and conversion.",
+          "clients.albTag": "Corporate \u00B7 Switzerland",
+          "clients.albDesc": "Modern commercial web presence engineered for clean presentation, responsiveness, and reliability.",
+          "twoGo.title": "Full Backend Architecture: 2GO Multi-Tenant Platform",
+          "twoGo.desc": "Engineered all backend systems for <strong>2go.cy</strong>, delivering complete multi-tenant isolation and Role-Based Access Control (Platform Owner, Tenant Admin, Vendor, and Customer roles, staff permissions, and audit trails) alongside end-to-end payment processing (online checkout, platform fee &amp; commission logic, refund workflows, vendor payout ledgers, and real-time order/QR fulfillment).",
+          "twoGo.t1": "Complete RBAC & Tenant Isolation",
+          "twoGo.t2": "Payment & Refund Processing",
+          "twoGo.t3": "Real-Time Order & QR APIs",
+          "twoGo.t4": "Financial Ledgers & Webhooks",
+          "services.eyebrow": "Services",
+          "services.title": "What I Build",
+          "services.s1Title": "Workflow & QA Automations",
+          "services.s1Sub": "Eliminate manual bottlenecks and brittle releases.",
+          "services.s1B1": "Custom browser and web process automation using Playwright and Python.",
+          "services.s1B2": "Containerized E2E API and UI test suites integrated into Jenkins and Git CI/CD pipelines.",
+          "services.s1B3": "Automated stress-testing harnesses to isolate latency and ingestion bottlenecks before release.",
+          "services.s2Title": "Custom Web Apps & Internal Portals",
+          "services.s2Sub": "Fast, maintainable interfaces built from scratch. No generic templates.",
+          "services.s2B1": "Custom operational dashboards, client portals, and web apps in React, Angular, and TypeScript.",
+          "services.s2B2": "Legacy web module modernization and frontend API optimization without disrupting live uptime.",
+          "services.s2B3": "Full-stack delivery from system flowcharts and API contracts to containerized deployment.",
+          "services.s3Title": "Backend Systems & Technical Audits",
+          "services.s3Sub": "High-availability services designed for real-world scale.",
+          "services.s3B1": "Asynchronous Python (Django, Flask, Daphne ASGI) and Java (Spring Boot) REST & WebSocket APIs.",
+          "services.s3B2": "Event-driven messaging and distributed architecture using Redis Sentinel and RabbitMQ.",
+          "services.s3B3": "Deep Python/Java code audits covering concurrency, fault tolerance, and SQL query performance.",
+          "services.s4Title": "AI / \u201CVibe-Code\u201D to Production Rescue",
+          "services.s4Sub": "Turn fragile AI-generated prototypes into secure, maintainable production software.",
+          "services.s4B1": "Untangle brittle, AI-written codebases (Cursor, Lovable, Bolt, v0) by refactoring architecture, state management, and database schemas.",
+          "services.s4B2": "Eliminate security holes, hardcoded secrets, race conditions, and silent error handling before launch.",
+          "services.s4B3": "Add automated test coverage, Docker containerization, and CI/CD pipelines so your team can ship safely without breaking the app.",
+          "exp.eyebrow": "Selected Builds",
+          "exp.title": "Production Systems & Outcomes",
+          "exp.lblProblem": "Problem",
+          "exp.lblSystem": "System Built",
+          "exp.lblOutcome": "Outcome",
+          "exp.b1Title": "CI/CD Parallelization & Hardware Validation Harness",
+          "exp.b1Domain": "Intelligence Systems (Cognyte)",
+          "exp.b1Problem": "Slow 45-minute regression cycles and manual validation bottlenecks across distributed data ingestion pipelines.",
+          "exp.b1System": "Modular Python validation harnesses, automated peak-load stress-testing loops, and parallelized Jenkins CI/CD release-gating workflows.",
+          "exp.b1Outcome": "Cut suite verification runtime from <span class=\"metric-highlight\">~45 min to under 20 min</span> and isolated latency bottlenecks ahead of release milestones.",
+          "exp.b2Title": "High-Availability Banking Microservices & Diagnostic Client",
+          "exp.b2Domain": "Banking Infrastructure (NCR Atleos)",
+          "exp.b2Problem": "Real-time branch transaction workflows and distributed ATM fleets required higher horizontal scalability and faster incident triage.",
+          "exp.b2System": "Asynchronous Python (Django, Daphne ASGI) microservices, an active-active Redis Sentinel migration PoC replacing RabbitMQ, and a real-time ATM diagnostic troubleshooting client.",
+          "exp.b2Outcome": "Established an <span class=\"metric-highlight\">active-active horizontal scaling blueprint</span> and streamlined root-cause triage across distributed fleets.",
+          "exp.b3Title": "Distributed E2E API & Web Automation Platform",
+          "exp.b3Domain": "High-Traffic Gaming (SkillOnNet)",
+          "exp.b3Problem": "High-frequency deployments across high-traffic platforms required reliable automated pre-release verification.",
+          "exp.b3System": "Containerized end-to-end API and browser validation suites integrated directly into Jenkins CI/CD pipelines.",
+          "exp.b3Outcome": "Enabled <span class=\"metric-highlight\">multiple daily production deployments</span> with automated sanity and regression coverage.",
+          "exp.careerHeading": "Career Background",
+          "exp.d1": "Sep 2026 \u2013 Present",
+          "exp.d2": "Jan 2025 \u2013 Present",
+          "exp.d3": "Jun 2025 \u2013 Aug 2026",
+          "exp.d4": "Jun 2023 \u2013 Jul 2024",
+          "stack.eyebrow": "Stack",
+          "stack.title": "Technical Expertise",
+          "stack.cat1": "Languages & Core",
+          "stack.cat2": "Backend & Data",
+          "stack.cat3": "Infrastructure & Automation",
+          "stack.cat4": "Frontend",
+          "about.eyebrow": "About",
+          "about.title": "Beyond the Stack",
+          "about.p1": "Outside of shipping production systems, I have spent the last 9 years teaching Mathematics, Physics, and Computer Science, running my own online school on Discord for students preparing for international exams, university admissions, and technical interviews. Teaching forces you to understand systems from first principles, which is the same way I approach software architecture and explaining technical trade-offs to non-technical teams.",
+          "about.p2": "I also actively work with <strong>AfterQuery</strong> and <strong>SuperAnnotate</strong> as a technical evaluator, auditing production-grade Python and Java code for frontier AI models. In my spare time, I still enjoy sharpening my fundamentals by working through algorithmic and data-structure problems by hand (LeetCode) without AI assistance.",
+          "about.m1Label": "Teaching",
+          "about.m1Value": "9 Years \u00B7 Math, Physics & CS (Discord School)",
+          "about.m2Label": "AI Auditing",
+          "about.m2Value": "Active Technical Evaluator \u00B7 AfterQuery & SuperAnnotate",
+          "about.m3Label": "Craft",
+          "about.m3Value": "Hands-On Algorithmic Problem Solving",
+          "footer.title": "Have a system to build or automate?",
+          "footer.copyEmail": "Copy Email",
+          "footer.call": "Call",
+          "footer.saveContact": "Save Contact",
+          "footer.degree": "BSc Computer Science, University of Cyprus",
+          "footer.location": "Limassol, Cyprus",
+          "modal.title": "Conference Share Card",
+          "modal.closeAria": "Close modal",
+          "modal.fallbackLabel": "Offline fallback: share this URL directly:",
+          "modal.caption": "Scan to open <span data-config-name>Ruben Goginyan</span>'s card",
+          "modal.copyLink": "Copy Link",
+          "modal.copied": "Copied",
+          "modal.share": "Share",
+          "toast.regionAria": "Notifications",
+          "toast.dismissAria": "Dismiss notification",
+          "toast.copied": "Copied to clipboard",
+          "toast.copyFailed": "Copy failed",
+          "toast.vcfSaved": "Contact card saved (.vcf)",
+          "toast.shareUnavailable": "Share unavailable",
+          "aria.callPrefix": "Call",
+          "aria.copyEmailPrefix": "Copy email address"
+        },
+        el: {
+          pageTitle: "Ruben Goginyan | Μηχανικός Λογισμικού & Αυτοματισμών",
+          pageDesc: "Ruben Goginyan | Μηχανικός Λογισμικού & Αυτοματισμών στη Λεμεσό, Κύπρος. Custom web εφαρμογές, συστήματα backend και end-to-end αυτοματισμοί.",
+          skipLink: "Μετάβαση στο κύριο περιεχόμενο",
+          "lang.groupAria": "Γλώσσα",
+          "nav.brandAria": "Ruben Goginyan - Επιστροφή στην κορυφή",
+          "nav.aria": "Κύρια πλοήγηση",
+          "nav.portfolio": "Έργα",
+          "nav.services": "Υπηρεσίες",
+          "nav.experience": "Εμπειρία",
+          "nav.about": "Σχετικά",
+          "nav.shareQr": "Κωδικός QR",
+          "hero.eyebrow": "ΔΙΑΘΕΣΙΜΟΣ ΓΙΑ CUSTOM ΕΦΑΡΜΟΓΕΣ & ΣΥΜΒΟΥΛΕΥΤΙΚΗ ΑΥΤΟΜΑΤΙΣΜΩΝ",
+          "hero.subtitle": "Custom web εφαρμογές, backend συστήματα και end-to-end αυτοματισμοί, σχεδιασμένοι με αξιοπιστία επιπέδου production.",
+          "hero.bio": "Μηχανικός Λογισμικού και Αυτοματισμών με εμπειρία σε τραπεζικές υποδομές, πλατφόρμες gaming υψηλής επισκεψιμότητας και συστήματα real-time hardware-software. Αναπτύσσω custom λογισμικό από το μηδέν και εξαλείφω λειτουργικά bottlenecks.",
+          "hero.ctaWhatsapp": "Μήνυμα στο WhatsApp",
+          "hero.ctaVcf": "Αποθήκευση Επαφής (.vcf)",
+          "proof.aria": "Τεχνική Επισκόπηση",
+          "proof.domainsLabel": "Τομείς",
+          "proof.domainsValue": "Τραπεζικά Συστήματα \u00B7 High-Traffic Gaming \u00B7 Intelligence Systems",
+          "proof.stackLabel": "Βασικό Stack",
+          "proof.langLabel": "Γλώσσες (Άπταιστα)",
+          "proof.langValue": "Αγγλικά \u00B7 Ρωσικά \u00B7 Αρμενικά \u00B7 Ελληνικά",
+          "proof.baseLabel": "Έδρα",
+          "proof.baseValue": "Λεμεσός, Κύπρος (ΕΕ / Remote)",
+          "portfolio.eyebrow": "Portfolio",
+          "portfolio.title": "Κύριο Προϊόν & Ιστοσελίδες Πελατών",
+          "nereus.eyebrow": "ΚΥΡΙΟ B2B ΠΡΟΪΟΝ \u00B7 FINTECH & AI",
+          "nereus.title": "Nereus Labs: Πλατφόρμα Λειτουργιών & AI για MT5 Brokerages",
+          "nereus.pitch": "Self-hosted, single-tenant σύστημα παρακολούθησης και multi-agent AI control plane για live MetaTrader 5 brokerages, εξαλείφοντας silent feed drops, bridge flaps και χειροκίνητες εργασίες desk.",
+          "nereus.metricsAria": "Βασικές μετρήσεις Nereus Labs",
+          "nereus.m1Val": "5 δευτ.",
+          "nereus.m1Desc": "Live Polling Τηλεμετρίας",
+          "nereus.m2Val": "Zero Noise",
+          "nereus.m2Desc": "Προφίλ Συνεδριών 7 Ημερών & Αργιών",
+          "nereus.m3Desc": "Single-Tenant στον Server του Broker",
+          "nereus.m4Val": "RBAC + Human Gate",
+          "nereus.m4Desc": "Ελεγχόμενες Ενέργειες MT5",
+          "nereus.nyxTitle": "Nyx (Windows MT5 Server Sentinel)",
+          "nereus.nyxB1": "Συνδέεται μέσω του επίσημου MT5 Manager API (<code class=\"inline-code\">Nyx.exe</code> + self-healing <code class=\"inline-code\">NyxWatchdog.exe</code>).",
+          "nereus.nyxB2": "Εντοπίζει silent quote stalls, bridge flaps (PrimeXM/Centroid/OneZero/YourBourse/Brokeree) και αλλοιώσεις σε deals ή server logs με άμεση δρομολόγηση στο Telegram.",
+          "nereus.olympusTitle": "Olympus (Self-Hosted AI Operations Hub)",
+          "nereus.olympusB1": "Ενιαίο React cockpit χειριστών με ομάδα 6 εξειδικευμένων AI agents (ερωτήματα φυσικής γλώσσας, αναζήτηση SOP με <code class=\"inline-code\">pgvector</code>, έλεγχος config drift και προγραμματισμένες αναφορές Excel/CSV).",
+          "nereus.olympusB2": "Αυστηρή διακυβέρνηση: read-only AI reasoning διαχωρισμένο από secrets, με υποχρεωτική ανθρώπινη επιβεβαίωση πριν από κάθε αλλαγή στο live MT5.",
+          "clients.heading": "Ζωντανές Ιστοσελίδες Πελατών",
+          "clients.collabNote": "Έργα web σε συνεργασία με το <a href=\"https://balian.cy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-link\">balian.cy <span aria-hidden=\"true\">\u2197</span></a> (στούντιο σχεδιασμού και ανάπτυξης ιστοσελίδων στη Λεμεσό).",
+          "clients.fallbackBadge": "Επίσκεψη \u2197",
+          "clients.pitbullTag": "E-Commerce \u00B7 Κατάστημα Brand",
+          "clients.pitbullDesc": "Custom ηλεκτρονικό κατάστημα και κατάλογος προϊόντων, σχεδιασμένα για γρήγορη πλοήγηση από κινητό και υψηλές μετατροπές.",
+          "clients.albTag": "Εταιρικό \u00B7 Ελβετία",
+          "clients.albDesc": "Σύγχρονη εταιρική διαδικτυακή παρουσία σχεδιασμένη για καθαρή εικόνα, πλήρη προσαρμοστικότητα και αξιοπιστία.",
+          "twoGo.title": "Ολοκληρωμένη Αρχιτεκτονική Backend: Πλατφόρμα 2GO",
+          "twoGo.desc": "Υλοποίησα εξ ολοκλήρου το backend για το <strong>2go.cy</strong>, καλύπτοντας πλήρη multi-tenant απομόνωση και Role-Based Access Control (ρόλοι Platform Owner, Tenant Admin, Vendor, Customer, δικαιώματα προσωπικού και audit trails) καθώς και ολοκληρωμένη επεξεργασία πληρωμών (online checkout, προμήθειες πλατφόρμας, επιστροφές χρημάτων, vendor payout ledgers και παραγγελίες με QR σε πραγματικό χρόνο).",
+          "twoGo.t1": "Πλήρες RBAC & Tenant Isolation",
+          "twoGo.t2": "Επεξεργασία Πληρωμών & Refunds",
+          "twoGo.t3": "Real-Time APIs Παραγγελιών & QR",
+          "twoGo.t4": "Οικονομικά Ledgers & Webhooks",
+          "services.eyebrow": "Υπηρεσίες",
+          "services.title": "Τι Κατασκευάζω",
+          "services.s1Title": "Αυτοματισμοί Ροών & QA",
+          "services.s1Sub": "Εξαλείψτε τα χειροκίνητα bottlenecks και τα ασταθή releases.",
+          "services.s1B1": "Custom αυτοματισμοί browser και web διεργασιών με Playwright και Python.",
+          "services.s1B2": "Containerized E2E API και UI test suites ενσωματωμένα σε Jenkins και Git CI/CD pipelines.",
+          "services.s1B3": "Αυτοματοποιημένα stress-testing harnesses για εντοπισμό καθυστερήσεων και bottlenecks πριν το release.",
+          "services.s2Title": "Custom Web Εφαρμογές & Εσωτερικά Portals",
+          "services.s2Sub": "Γρήγορες, συντηρήσιμες διεπαφές από το μηδέν. Χωρίς έτοιμα templates.",
+          "services.s2B1": "Custom dashboards λειτουργιών, portals πελατών και web εφαρμογές σε React, Angular και TypeScript.",
+          "services.s2B2": "Εκσυγχρονισμός legacy web modules και βελτιστοποίηση frontend APIs χωρίς διακοπή λειτουργίας.",
+          "services.s2B3": "Ολοκληρωμένη παράδοση από διαγράμματα αρχιτεκτονικής και API contracts έως containerized deployment.",
+          "services.s3Title": "Συστήματα Backend & Τεχνικοί Έλεγχοι",
+          "services.s3Sub": "Υπηρεσίες υψηλής διαθεσιμότητας σχεδιασμένες για πραγματική κλίμακα.",
+          "services.s3B1": "Ασύγχρονα REST & WebSocket APIs σε Python (Django, Flask, Daphne ASGI) και Java (Spring Boot).",
+          "services.s3B2": "Event-driven ανταλλαγή μηνυμάτων και κατανεμημένη αρχιτεκτονική με Redis Sentinel και RabbitMQ.",
+          "services.s3B3": "Εις βάθος code audits σε Python/Java για concurrency, fault tolerance και απόδοση SQL ερωτημάτων.",
+          "services.s4Title": "Διάσωση AI / \u201CVibe-Code\u201D σε Production",
+          "services.s4Sub": "Μετατρέψτε εύθραυστα πρωτότυπα από AI σε ασφαλές, συντηρήσιμο λογισμικό production.",
+          "services.s4B1": "Αναδόμηση ασταθών κωδικών από AI (Cursor, Lovable, Bolt, v0) σε καθαρή αρχιτεκτονική, διαχείριση κατάστασης και σχήματα βάσεων δεδομένων.",
+          "services.s4B2": "Εξάλειψη κενών ασφαλείας, hardcoded secrets, race conditions και σιωπηλών σφαλμάτων πριν το λανσάρισμα.",
+          "services.s4B3": "Προσθήκη αυτοματοποιημένων tests, Docker containerization και CI/CD pipelines για ασφαλή releases χωρίς regressions.",
+          "exp.eyebrow": "Επιλεγμένα Έργα",
+          "exp.title": "Συστήματα Production & Αποτελέσματα",
+          "exp.lblProblem": "Πρόβλημα",
+          "exp.lblSystem": "Σύστημα",
+          "exp.lblOutcome": "Αποτέλεσμα",
+          "exp.b1Title": "Παραλληλοποίηση CI/CD & Σύστημα Επικύρωσης Hardware",
+          "exp.b1Domain": "Intelligence Systems (Cognyte)",
+          "exp.b1Problem": "Αργοί κύκλοι regression 45 λεπτών και χειροκίνητα bottlenecks επικύρωσης σε κατανεμημένα pipelines συλλογής δεδομένων.",
+          "exp.b1System": "Modular Python validation harnesses, αυτοματοποιημένοι βρόχοι stress-testing αιχμής και παραλληλοποιημένες ροές Jenkins CI/CD.",
+          "exp.b1Outcome": "Μείωση χρόνου επαλήθευσης από <span class=\"metric-highlight\">~45 λεπτά σε κάτω από 20 λεπτά</span> και εντοπισμός bottlenecks πριν τα release milestones.",
+          "exp.b2Title": "Τραπεζικά Microservices Υψηλής Διαθεσιμότητας & Diagnostic Client",
+          "exp.b2Domain": "Τραπεζικές Υποδομές (NCR Atleos)",
+          "exp.b2Problem": "Οι συναλλαγές υποκαταστημάτων σε πραγματικό χρόνο και τα κατανεμημένα δίκτυα ATM απαιτούσαν οριζόντια κλιμάκωση και ταχύτερη διάγνωση.",
+          "exp.b2System": "Ασύγχρονα microservices σε Python (Django, Daphne ASGI), PoC μετάβασης σε active-active Redis Sentinel αντί του RabbitMQ και real-time diagnostic client για ATM.",
+          "exp.b2Outcome": "Δημιουργία <span class=\"metric-highlight\">αρχιτεκτονικής active-active οριζόντιας κλιμάκωσης</span> και επιτάχυνση εντοπισμού αιτίας βλαβών.",
+          "exp.b3Title": "Κατανεμημένη Πλατφόρμα E2E API & Web Αυτοματισμών",
+          "exp.b3Domain": "High-Traffic Gaming (SkillOnNet)",
+          "exp.b3Problem": "Οι συχνές εκδόσεις σε πλατφόρμες υψηλής επισκεψιμότητας απαιτούσαν αξιόπιστη αυτοματοποιημένη επαλήθευση πριν το release.",
+          "exp.b3System": "Containerized end-to-end σουίτες επικύρωσης API και browser, πλήρως ενσωματωμένες σε Jenkins CI/CD pipelines.",
+          "exp.b3Outcome": "Ενεργοποίηση <span class=\"metric-highlight\">πολλαπλών ημερήσιων production deployments</span> με αυτοματοποιημένη κάλυψη sanity και regression.",
+          "exp.careerHeading": "Επαγγελματική Πορεία",
+          "exp.d1": "Σεπ 2026 \u2013 Σήμερα",
+          "exp.d2": "Ιαν 2025 \u2013 Σήμερα",
+          "exp.d3": "Ιουν 2025 \u2013 Αυγ 2026",
+          "exp.d4": "Ιουν 2023 \u2013 Ιουλ 2024",
+          "stack.eyebrow": "Τεχνολογίες",
+          "stack.title": "Τεχνική Εξειδίκευση",
+          "stack.cat1": "Γλώσσες & Πυρήνας",
+          "stack.cat2": "Backend & Δεδομένα",
+          "stack.cat3": "Υποδομές & Αυτοματισμοί",
+          "stack.cat4": "Frontend",
+          "about.eyebrow": "Σχετικά",
+          "about.title": "Πέρα από τον Κώδικα",
+          "about.p1": "Πέρα από την ανάπτυξη συστημάτων production, διδάσκω τα τελευταία 9 χρόνια Μαθηματικά, Φυσική και Πληροφορική, διατηρώντας το δικό μου διαδικτυακό σχολείο στο Discord για μαθητές που προετοιμάζονται για διεθνείς εξετάσεις, εισαγωγή σε πανεπιστήμια και τεχνικές συνεντεύξεις. Η διδασκαλία σε αναγκάζει να κατανοείς τα συστήματα από τις βασικές τους αρχές, με τον ίδιο τρόπο που προσεγγίζω την αρχιτεκτονική λογισμικού και εξηγώ τεχνικά trade-offs σε μη τεχνικές ομάδες.",
+          "about.p2": "Επιπλέον, συνεργάζομαι ενεργά με την <strong>AfterQuery</strong> και την <strong>SuperAnnotate</strong> ως τεχνικός αξιολογητής, ελέγχοντας κώδικα Python και Java επιπέδου production για κορυφαία μοντέλα AI. Στον ελεύθερο χρόνο μου, μου αρέσει να ακονίζω τις βάσεις μου λύνοντας αλγοριθμικά προβλήματα και δομές δεδομένων με το χέρι (LeetCode), χωρίς βοήθεια από AI.",
+          "about.m1Label": "Διδασκαλία",
+          "about.m1Value": "9 Χρόνια \u00B7 Μαθηματικά, Φυσική & Πληροφορική (Discord School)",
+          "about.m2Label": "Έλεγχος AI",
+          "about.m2Value": "Ενεργός Technical Evaluator \u00B7 AfterQuery & SuperAnnotate",
+          "about.m3Label": "Τεχνική Βάση",
+          "about.m3Value": "Επίλυση Αλγοριθμικών Προβλημάτων Χωρίς AI",
+          "footer.title": "Έχετε κάποιο σύστημα προς υλοποίηση ή αυτοματοποίηση;",
+          "footer.copyEmail": "Αντιγραφή Email",
+          "footer.call": "Κλήση",
+          "footer.saveContact": "Αποθήκευση",
+          "footer.degree": "Πτυχίο Πληροφορικής, Πανεπιστήμιο Κύπρου",
+          "footer.location": "Λεμεσός, Κύπρος",
+          "modal.title": "Κάρτα Διαμοιρασμού",
+          "modal.closeAria": "Κλείσιμο παραθύρου",
+          "modal.fallbackLabel": "Λειτουργία offline: μοιραστείτε απευθείας αυτό το URL:",
+          "modal.caption": "Σαρώστε για να ανοίξετε την κάρτα του <span data-config-name>Ruben Goginyan</span>",
+          "modal.copyLink": "Αντιγραφή Συνδέσμου",
+          "modal.copied": "Αντιγράφηκε",
+          "modal.share": "Κοινοποίηση",
+          "toast.regionAria": "Ειδοποιήσεις",
+          "toast.dismissAria": "Απόρριψη ειδοποίησης",
+          "toast.copied": "Αντιγράφηκε στο πρόχειρο",
+          "toast.copyFailed": "Αποτυχία αντιγραφής",
+          "toast.vcfSaved": "Η επαφή αποθηκεύτηκε (.vcf)",
+          "toast.shareUnavailable": "Η κοινοποίηση δεν είναι διαθέσιμη",
+          "aria.callPrefix": "Κλήση στο",
+          "aria.copyEmailPrefix": "Αντιγραφή διεύθυνσης email"
+        },
+        ru: {
+          pageTitle: "Ruben Goginyan | Инженер ПО и автоматизации",
+          pageDesc: "Ruben Goginyan | Инженер ПО и автоматизации, Лимассол, Кипр. Заказные веб-приложения, бэкенд-системы и сквозная автоматизация.",
+          skipLink: "Перейти к основному содержанию",
+          "lang.groupAria": "Язык",
+          "nav.brandAria": "Ruben Goginyan - Наверх",
+          "nav.aria": "Основная навигация",
+          "nav.portfolio": "Проекты",
+          "nav.services": "Услуги",
+          "nav.experience": "Опыт",
+          "nav.about": "О себе",
+          "nav.shareQr": "QR-код",
+          "hero.eyebrow": "ОТКРЫТ К ЗАКАЗНОЙ РАЗРАБОТКЕ И КОНСАЛТИНГУ ПО АВТОМАТИЗАЦИИ",
+          "hero.subtitle": "Веб-приложения, бэкенд-системы и сквозная автоматизация под ключ с надёжностью уровня production.",
+          "hero.bio": "Инженер ПО и автоматизации с опытом в банковской инфраструктуре, высоконагруженных игровых платформах и системах реального времени (hardware-software). Создаю ПО с нуля и устраняю узкие места в операционных процессах.",
+          "hero.ctaWhatsapp": "Написать в WhatsApp",
+          "hero.ctaVcf": "Сохранить контакт (.vcf)",
+          "proof.aria": "Инженерный профиль",
+          "proof.domainsLabel": "Домены",
+          "proof.domainsValue": "Банкинг \u00B7 Высоконагруженный Gaming \u00B7 Системы аналитики",
+          "proof.stackLabel": "Основной стек",
+          "proof.langLabel": "Языки (Свободно)",
+          "proof.langValue": "Английский \u00B7 Русский \u00B7 Армянский \u00B7 Греческий",
+          "proof.baseLabel": "Локация",
+          "proof.baseValue": "Лимассол, Кипр (ЕС / Удалённо)",
+          "portfolio.eyebrow": "Портфолио",
+          "portfolio.title": "Флагманский продукт и клиентские сайты",
+          "nereus.eyebrow": "ФЛАГМАНСКИЙ B2B-ПРОДУКТ \u00B7 FINTECH И AI",
+          "nereus.title": "Nereus Labs: Платформа мониторинга и AI-операций для MT5-брокеров",
+          "nereus.pitch": "Self-hosted single-tenant система мониторинга и мультиагентный AI-центр управления для брокеров на MetaTrader 5: выявляет скрытые зависания котировок, сбои мостов и снижает ручную нагрузку на деск.",
+          "nereus.metricsAria": "Ключевые метрики Nereus Labs",
+          "nereus.m1Val": "5 сек",
+          "nereus.m1Desc": "Опрос телеметрии в реальном времени",
+          "nereus.m2Val": "Zero Noise",
+          "nereus.m2Desc": "7-дневный профиль сессий и праздников",
+          "nereus.m3Desc": "Single-tenant на серверах брокера",
+          "nereus.m4Val": "RBAC + Human Gate",
+          "nereus.m4Desc": "Контролируемые действия в MT5",
+          "nereus.nyxTitle": "Nyx (Windows-сервис мониторинга MT5)",
+          "nereus.nyxB1": "Подключается через официальный MT5 Manager API (<code class=\"inline-code\">Nyx.exe</code> + самовосстанавливающийся <code class=\"inline-code\">NyxWatchdog.exe</code>).",
+          "nereus.nyxB2": "Обнаруживает тихие зависания котировок, флапы мостов PrimeXM/Centroid/OneZero/YourBourse/Brokeree и подмену сделок или логов с мгновенной маршрутизацией в Telegram.",
+          "nereus.olympusTitle": "Olympus (Self-hosted AI-центр операций)",
+          "nereus.olympusB1": "Единая React-панель оператора на базе команды из 6 AI-агентов (запросы на естественном языке, поиск по SOP через <code class=\"inline-code\">pgvector</code>, аудит дрейфа конфигураций и отчёты Excel/CSV по расписанию).",
+          "nereus.olympusB2": "Строгий контроль: read-only AI-анализ изолирован от секретов, а любое изменение в боевом MT5 требует обязательного подтверждения человеком.",
+          "clients.heading": "Действующие клиентские сайты",
+          "clients.collabNote": "Веб-проекты в сотрудничестве с <a href=\"https://balian.cy\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-link\">balian.cy <span aria-hidden=\"true\">\u2197</span></a> (студия веб-дизайна и разработки в Лимассоле).",
+          "clients.fallbackBadge": "Открыть сайт \u2197",
+          "clients.pitbullTag": "E-Commerce \u00B7 Интернет-магазин",
+          "clients.pitbullDesc": "Кастомный интернет-магазин и каталог товаров, оптимизированные для быстрой работы на мобильных и высокой конверсии.",
+          "clients.albTag": "Корпоративный сайт \u00B7 Швейцария",
+          "clients.albDesc": "Современный корпоративный сайт, созданный для чёткой презентации бренда, адаптивности и высокой надёжности.",
+          "twoGo.title": "Полная разработка бэкенда: мультитенантная платформа 2GO",
+          "twoGo.desc": "Полностью разработал бэкенд платформы <strong>2go.cy</strong>: реализовал строгую мультитенантную изоляцию и полноценный RBAC (роли Platform Owner, Tenant Admin, Vendor, Customer, права сотрудников и журнал аудита), а также сквозной процессинг платежей (онлайн-оплата, расчёт комиссий платформы, возвраты, реестры выплат вендорам и обработка заказов/QR в реальном времени).",
+          "twoGo.t1": "Полный RBAC и изоляция тенантов",
+          "twoGo.t2": "Платежи и возвраты",
+          "twoGo.t3": "API заказов и QR в реальном времени",
+          "twoGo.t4": "Финансовые реестры и вебхуки",
+          "services.eyebrow": "Услуги",
+          "services.title": "Что я создаю",
+          "services.s1Title": "Автоматизация процессов и QA",
+          "services.s1Sub": "Избавьтесь от ручной рутины и нестабильных релизов.",
+          "services.s1B1": "Автоматизация браузерных и веб-процессов на базе Playwright и Python.",
+          "services.s1B2": "Контейнеризированные E2E-тесты API и UI, интегрированные в пайплайны Jenkins и Git CI/CD.",
+          "services.s1B3": "Автоматизированные нагрузочные стенды для выявления задержек и узких мест до релиза.",
+          "services.s2Title": "Веб-приложения и внутренние порталы",
+          "services.s2Sub": "Быстрые, поддерживаемые интерфейсы с нуля. Без шаблонных конструкторов.",
+          "services.s2B1": "Операционные дашборды, клиентские порталы и веб-приложения на React, Angular и TypeScript.",
+          "services.s2B2": "Модернизация legacy-модулей и оптимизация взаимодействия с API без простоя сервиса.",
+          "services.s2B3": "Полный цикл разработки: от схем архитектуры и контрактов API до контейнеризированного деплоя.",
+          "services.s3Title": "Бэкенд-системы и технический аудит",
+          "services.s3Sub": "Отказоустойчивые сервисы, рассчитанные на реальные нагрузки.",
+          "services.s3B1": "Асинхронные REST и WebSocket API на Python (Django, Flask, Daphne ASGI) и Java (Spring Boot).",
+          "services.s3B2": "Событийный обмен сообщениями и распределённая архитектура на Redis Sentinel и RabbitMQ.",
+          "services.s3B3": "Глубокий аудит кода на Python/Java: конкурентность, отказоустойчивость и производительность SQL-запросов.",
+          "services.s4Title": "Доработка AI-прототипов (\u201CVibe-Code\u201D) до продакшена",
+          "services.s4Sub": "Превращаю хрупкие AI-прототипы в безопасный и поддерживаемый продакшен-код.",
+          "services.s4B1": "Привожу в порядок код после AI-генераторов (Cursor, Lovable, Bolt, v0): рефакторинг архитектуры, управления состоянием и схем БД.",
+          "services.s4B2": "Устраняю уязвимости, захардкоженные секреты, состояния гонки и проглоченные ошибки до запуска.",
+          "services.s4B3": "Добавляю автотесты, Docker-контейнеризацию и CI/CD-пайплайны для безопасных и предсказуемых релизов.",
+          "exp.eyebrow": "Избранные проекты",
+          "exp.title": "Системы в продакшене и результаты",
+          "exp.lblProblem": "Задача",
+          "exp.lblSystem": "Решение",
+          "exp.lblOutcome": "Результат",
+          "exp.b1Title": "Параллелизация CI/CD и стенд валидации оборудования",
+          "exp.b1Domain": "Intelligence Systems (Cognyte)",
+          "exp.b1Problem": "Медленные 45-минутные циклы регрессии и ручная проверка распределённых пайплайнов приёма данных.",
+          "exp.b1System": "Модульные Python-стенды валидации, циклы стресс-тестирования под пиковой нагрузкой и параллельные пайплайны в Jenkins CI/CD.",
+          "exp.b1Outcome": "Сократил время проверки с <span class=\"metric-highlight\">~45 минут до менее 20 минут</span> и локализовал узкие места по задержкам до релиза.",
+          "exp.b2Title": "Отказоустойчивые банковские микросервисы и диагностический клиент",
+          "exp.b2Domain": "Банковская инфраструктура (NCR Atleos)",
+          "exp.b2Problem": "Транзакции отделений в реальном времени и распределённая сеть банкоматов требовали горизонтального масштабирования и быстрой диагностики.",
+          "exp.b2System": "Асинхронные микросервисы на Python (Django, Daphne ASGI), PoC перехода на active-active Redis Sentinel вместо RabbitMQ и диагностический клиент для сети банкоматов.",
+          "exp.b2Outcome": "Спроектировал <span class=\"metric-highlight\">схему active-active горизонтального масштабирования</span> и ускорил поиск первопричин инцидентов.",
+          "exp.b3Title": "Распределённая платформа E2E-автоматизации API и веб-сервисов",
+          "exp.b3Domain": "Высоконагруженный Gaming (SkillOnNet)",
+          "exp.b3Problem": "Частые релизы на высоконагруженных платформах требовали надёжной автоматической проверки перед выкладкой.",
+          "exp.b3System": "Контейнеризированные E2E-наборы валидации API и браузера, встроенные напрямую в пайплайны Jenkins CI/CD.",
+          "exp.b3Outcome": "Обеспечил <span class=\"metric-highlight\">несколько ежедневных релизов в продакшен</span> с автоматическим sanity- и регресс-покрытием.",
+          "exp.careerHeading": "Карьерный опыт",
+          "exp.d1": "Сен 2026 \u2013 Наст. время",
+          "exp.d2": "Янв 2025 \u2013 Наст. время",
+          "exp.d3": "Июн 2025 \u2013 Авг 2026",
+          "exp.d4": "Июн 2023 \u2013 Июл 2024",
+          "stack.eyebrow": "Технологии",
+          "stack.title": "Технический стек",
+          "stack.cat1": "Языки и база",
+          "stack.cat2": "Бэкенд и данные",
+          "stack.cat3": "Инфраструктура и автоматизация",
+          "stack.cat4": "Фронтенд",
+          "about.eyebrow": "О себе",
+          "about.title": "За пределами стека",
+          "about.p1": "Помимо разработки продакшен-систем, последние 9 лет я преподаю математику, физику и информатику в собственной онлайн-школе на базе Discord, готовя учеников к международным экзаменам, поступлению в университеты и техническим собеседованиям. Преподавание учит разбирать любую систему от фундаментальных принципов, и именно так я подхожу к архитектуре ПО и объяснению технических компромиссов нетехническим командам.",
+          "about.p2": "Я также активно сотрудничаю с <strong>AfterQuery</strong> и <strong>SuperAnnotate</strong> в роли технического оценщика, проводя аудит продакшен-кода на Python и Java для передовых AI-моделей. В свободное время люблю оттачивать базу, решая задачи по алгоритмам и структурам данных (LeetCode) вручную, без помощи AI.",
+          "about.m1Label": "Преподавание",
+          "about.m1Value": "9 лет \u00B7 Математика, физика и CS (школа в Discord)",
+          "about.m2Label": "Аудит AI",
+          "about.m2Value": "Технический оценщик \u00B7 AfterQuery и SuperAnnotate",
+          "about.m3Label": "Практика",
+          "about.m3Value": "Решение алгоритмических задач вручную",
+          "footer.title": "Нужно создать систему или автоматизировать процесс?",
+          "footer.copyEmail": "Копировать Email",
+          "footer.call": "Позвонить",
+          "footer.saveContact": "Сохранить",
+          "footer.degree": "Бакалавр компьютерных наук, Университет Кипра",
+          "footer.location": "Лимассол, Кипр",
+          "modal.title": "Визитка для обмена",
+          "modal.closeAria": "Закрыть окно",
+          "modal.fallbackLabel": "Офлайн-режим: поделитесь этой ссылкой:",
+          "modal.caption": "Отсканируйте, чтобы открыть визитку <span data-config-name>Ruben Goginyan</span>",
+          "modal.copyLink": "Копировать ссылку",
+          "modal.copied": "Скопировано",
+          "modal.share": "Поделиться",
+          "toast.regionAria": "Уведомления",
+          "toast.dismissAria": "Закрыть уведомление",
+          "toast.copied": "Скопировано в буфер обмена",
+          "toast.copyFailed": "Не удалось скопировать",
+          "toast.vcfSaved": "Контакт сохранён (.vcf)",
+          "toast.shareUnavailable": "Функция обмена недоступна",
+          "aria.callPrefix": "Позвонить",
+          "aria.copyEmailPrefix": "Копировать адрес электронной почты"
+        }
+      };
+
+      let currentLang = "en";
+      const t = (key) => TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.en[key] ?? "";
+
+      function hydrateConfig() {
+        document.querySelectorAll("[data-config-name]").forEach((el) => {
+          el.textContent = CONTACT_CONFIG.fullName;
+        });
+        document.querySelectorAll("[data-config-location]").forEach((el) => {
+          if (currentLang === "en") {
+            el.textContent = CONTACT_CONFIG.location;
+          }
+        });
+        document.querySelectorAll("[data-config-email-text]").forEach((el) => {
+          el.textContent = CONTACT_CONFIG.email;
+        });
+        document.querySelectorAll("[data-config-whatsapp]").forEach((el) => {
+          el.setAttribute("href", CONTACT_CONFIG.whatsappUrl);
+        });
+        document.querySelectorAll("[data-config-linkedin]").forEach((el) => {
+          el.setAttribute("href", CONTACT_CONFIG.linkedinUrl);
+        });
+        document.querySelectorAll("[data-config-github]").forEach((el) => {
+          el.setAttribute("href", CONTACT_CONFIG.githubUrl);
+        });
+        document.querySelectorAll("[data-config-phone]").forEach((el) => {
+          el.setAttribute("href", getTelHref(CONTACT_CONFIG.phone));
+          if (el.hasAttribute("aria-label")) {
+            el.setAttribute("aria-label", `${t("aria.callPrefix")} ${CONTACT_CONFIG.phone}`);
+          }
+        });
+        document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+          if (btn.hasAttribute("aria-label")) {
+            btn.setAttribute("aria-label", `${t("aria.copyEmailPrefix")} ${CONTACT_CONFIG.email}`);
+          }
+        });
+      }
+
+      function applyLanguage(lang, persist = true) {
+        const normalized = lang === "gr" ? "el" : lang;
+        currentLang = Object.hasOwn(TRANSLATIONS, normalized) ? normalized : "en";
+        const dict = TRANSLATIONS[currentLang];
+
+        document.documentElement.lang = currentLang;
+        document.title = dict.pageTitle;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute("content", dict.pageDesc);
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (key && dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (key && dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-aria");
+          if (key && dict[key] !== undefined) {
+            el.setAttribute("aria-label", dict[key]);
+          }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === currentLang));
+        });
+
+        hydrateConfig();
+
+        if (persist) {
+          try {
+            localStorage.setItem("rg_card_lang", currentLang);
+          } catch {
+            // Ignore storage errors in restricted contexts
+          }
+        }
+      }
+
+      function detectInitialLanguage() {
+        try {
+          const urlLang = new URLSearchParams(window.location.search).get("lang")?.toLowerCase();
+          if (urlLang === "en" || urlLang === "el" || urlLang === "gr" || urlLang === "ru") {
+            return urlLang;
+          }
+          const saved = localStorage.getItem("rg_card_lang");
+          if (saved && Object.hasOwn(TRANSLATIONS, saved)) {
+            return saved;
+          }
+        } catch {
+          // Ignore URL/storage errors
+        }
+        return "en";
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetLang = btn.getAttribute("data-lang");
+          if (targetLang) applyLanguage(targetLang, true);
+        });
+      });
+
+      applyLanguage(detectInitialLanguage(), false);
+
+      /* --------------------------------------------------------------------
+         2. Clipboard helper with legacy fallback for file:// / restricted ctx
+         -------------------------------------------------------------------- */
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.cssText = "position:fixed;inset-block-start:0;opacity:0";
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand("copy");
+        } finally {
+          field.remove();
+          previousFocus?.focus({ preventScroll: true });
+        }
+      }
+
+      async function writeToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          return legacyCopy(text);
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. Toast Notification Manager (popover="manual" when supported)
+         -------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      const toastMessageEl = document.getElementById("toast-message");
+      const toastCloseBtn = document.getElementById("toast-close-btn");
+      const srAnnouncer = document.getElementById("sr-announcer");
+      const supportsPopover = typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "popover");
+
+      if (supportsPopover) {
+        toastEl.setAttribute("popover", "manual");
+      }
+
+      let toastTimer = null;
+      let lastSrMessage = "";
+      let toastTriggerEl = null;
+
+      function announce(message) {
+        const nextMsg = message === lastSrMessage ? `${message}\u00A0` : message;
+        lastSrMessage = nextMsg;
+
+        if (typeof document.ariaNotify === "function") {
+          document.ariaNotify(message);
+          return;
+        }
+        srAnnouncer.textContent = "";
+        requestAnimationFrame(() => {
+          srAnnouncer.textContent = nextMsg;
+        });
+      }
+
+      function hideToast(restoreFocus = false) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+        if (supportsPopover) {
+          if (toastEl.matches(":popover-open")) {
+            toastEl.hidePopover();
+          }
+        } else {
+          toastEl.classList.remove("is-visible");
+        }
+        if (restoreFocus && toastTriggerEl && typeof toastTriggerEl.focus === "function") {
+          toastTriggerEl.focus();
+          toastTriggerEl = null;
+        }
+      }
+
+      function scheduleToastDismiss() {
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          if (toastEl.contains(document.activeElement)) {
+            return;
+          }
+          hideToast(false);
+        }, 2500);
+      }
+
+      function showToast(message, triggerEl = null) {
+        if (qrModal.open) return;
+
+        toastTriggerEl = triggerEl;
+        toastMessageEl.textContent = message;
+
+        if (supportsPopover) {
+          if (!toastEl.matches(":popover-open")) {
+            toastEl.showPopover();
+          }
+        } else {
+          toastEl.classList.add("is-visible");
+        }
+
+        announce(message);
+        scheduleToastDismiss();
+      }
+
+      toastCloseBtn.addEventListener("click", () => hideToast(true));
+      toastEl.addEventListener("focusout", (event) => {
+        if (!toastEl.contains(event.relatedTarget)) {
+          scheduleToastDismiss();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         4. Email Copy Handlers
+         -------------------------------------------------------------------- */
+      const copyButtonTimers = new WeakMap();
+
+      document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ok = await writeToClipboard(CONTACT_CONFIG.email);
+          clearTimeout(copyButtonTimers.get(btn));
+
+          if (ok) {
+            btn.setAttribute("data-copied", "");
+            showToast(t("toast.copied"), btn);
+            copyButtonTimers.set(btn, setTimeout(() => {
+              btn.removeAttribute("data-copied");
+            }, 2000));
+          } else {
+            showToast(t("toast.copyFailed"), btn);
+          }
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         5. vCard (.vcf) Generator
+         -------------------------------------------------------------------- */
+      function buildVCard() {
+        const nameParts = CONTACT_CONFIG.fullName.trim().split(/\s+/);
+        const firstName = nameParts[0] || "";
+        const lastName = nameParts.slice(1).join(" ") || "";
+        const locationParts = CONTACT_CONFIG.location.split(",").map((s) => s.trim());
+        const city = locationParts[0] || "";
+        const country = locationParts.slice(1).join(", ") || "";
+        const url = getShareUrl();
+
+        return [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `N:${lastName};${firstName};;;`,
+          `FN:${CONTACT_CONFIG.fullName}`,
+          `TITLE:${CONTACT_CONFIG.title}`,
+          `TEL;TYPE=CELL:${CONTACT_CONFIG.phone}`,
+          `EMAIL;TYPE=INTERNET:${CONTACT_CONFIG.email}`,
+          `ADR;TYPE=WORK:;;${city};;;${country}`,
+          `URL:${url}`,
+          "END:VCARD"
+        ].join("\r\n");
+      }
+
+      document.querySelectorAll("[data-download-vcf]").forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          const vcard = buildVCard();
+          const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+          const objectUrl = URL.createObjectURL(blob);
+          const filename = `${CONTACT_CONFIG.fullName.replace(/\s+/g, "_")}.vcf`;
+
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = filename;
+          document.body.append(link);
+          link.click();
+          link.remove();
+
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+          showToast(t("toast.vcfSaved"), event.currentTarget);
+        });
+      });
+
+      /* --------------------------------------------------------------------
+         6. Conference QR Share Modal (<dialog>)
+         -------------------------------------------------------------------- */
+      const qrModal = document.getElementById("qr-modal");
+      const qrFrame = document.getElementById("qr-frame");
+      const qrCanvas = document.getElementById("qr-canvas");
+      const qrFallback = document.getElementById("qr-fallback");
+      const qrFallbackUrl = document.getElementById("qr-fallback-url");
+      const modalCopyBtn = document.getElementById("modal-copy-link-btn");
+      const modalCopyLabel = document.getElementById("modal-copy-label");
+      const modalShareBtn = document.getElementById("modal-web-share-btn");
+      const modalStatus = document.getElementById("modal-status");
+
+      if (typeof navigator.share === "function") {
+        modalShareBtn.hidden = false;
+      }
+
+      let qrLibPromise = null;
+      function loadQrLib() {
+        if (typeof window.QRCode !== "undefined" && typeof window.QRCode.toCanvas === "function") {
+          return Promise.resolve(window.QRCode);
+        }
+        if (!qrLibPromise) {
+          qrLibPromise = import("https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm")
+            .then((mod) => mod.default || mod)
+            .catch(() => null);
+        }
+        return qrLibPromise;
+      }
+
+      loadQrLib();
+
+      async function renderQrCode() {
+        const shareUrl = getShareUrl();
+        qrFallbackUrl.textContent = shareUrl;
+
+        const qrLib = await loadQrLib();
+        if (qrLib && typeof qrLib.toCanvas === "function") {
+          qrFrame.hidden = false;
+          qrFallback.hidden = true;
+
+          qrLib.toCanvas(
+            qrCanvas,
+            shareUrl,
+            {
+              width: 220,
+              margin: 1,
+              color: {
+                dark: "#0A0A0C",
+                light: "#FFFFFF"
+              },
+              errorCorrectionLevel: "M"
+            },
+            (err) => {
+              if (err) {
+                qrFrame.hidden = true;
+                qrFallback.hidden = false;
+              }
+            }
+          );
+        } else {
+          qrFrame.hidden = true;
+          qrFallback.hidden = false;
+        }
+      }
+
+      document.querySelectorAll("[data-open-qr]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hideToast(false);
+          qrModal.showModal();
+          renderQrCode();
+        });
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutsideDialog = (event, dialog) => {
+          const rect = dialog.getBoundingClientRect();
+          return (
+            event.clientX < rect.left ||
+            event.clientX > rect.right ||
+            event.clientY < rect.top ||
+            event.clientY > rect.bottom
+          );
+        };
+
+        let pressedOutside = false;
+        qrModal.addEventListener("pointerdown", (event) => {
+          pressedOutside = isOutsideDialog(event, qrModal);
+        });
+        qrModal.addEventListener("pointerup", (event) => {
+          if (pressedOutside && isOutsideDialog(event, qrModal)) {
+            qrModal.close();
+          }
+          pressedOutside = false;
+        });
+      }
+
+      let modalCopyTimer = null;
+      let lastModalStatus = "";
+
+      function resetModalCopyState() {
+        clearTimeout(modalCopyTimer);
+        modalCopyBtn.removeAttribute("data-copied");
+        modalCopyLabel.textContent = t("modal.copyLink");
+        modalStatus.textContent = "";
+      }
+
+      qrModal.addEventListener("close", () => {
+        qrModal.returnValue = "";
+        resetModalCopyState();
+      });
+
+      modalCopyBtn.addEventListener("click", async () => {
+        const ok = await writeToClipboard(getShareUrl());
+        clearTimeout(modalCopyTimer);
+        modalCopyBtn.removeAttribute("data-copied");
+
+        const baseMsg = ok ? t("toast.copied") : t("toast.copyFailed");
+        const statusMsg = baseMsg === lastModalStatus ? `${baseMsg}\u00A0` : baseMsg;
+        lastModalStatus = statusMsg;
+
+        if (ok) {
+          modalCopyBtn.setAttribute("data-copied", "");
+          modalCopyLabel.textContent = t("modal.copied");
+        }
+
+        modalStatus.textContent = "";
+        requestAnimationFrame(() => {
+          modalStatus.textContent = statusMsg;
+        });
+
+        modalCopyTimer = setTimeout(resetModalCopyState, 2500);
+      });
+
+      modalShareBtn.addEventListener("click", async () => {
+        if (typeof navigator.share !== "function") return;
+        try {
+          await navigator.share({
+            title: t("pageTitle"),
+            text: `Connect with ${CONTACT_CONFIG.fullName} (${CONTACT_CONFIG.title})`,
+            url: getShareUrl()
+          });
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+          const ok = await writeToClipboard(getShareUrl());
+          modalStatus.textContent = ok ? t("toast.copied") : t("toast.shareUnavailable");
+        }
+      });
+      /* --------------------------------------------------------------------
+         7. Live Client Preview Graceful Fallback
+         -------------------------------------------------------------------- */
+      document.querySelectorAll("[data-preview-img]").forEach((img) => {
+        const showFallback = () => {
+          img.hidden = true;
+          const fallback = img.parentElement?.querySelector(".client-preview-fallback");
+          if (fallback) fallback.hidden = false;
+        };
+
+        img.addEventListener("error", showFallback);
+        if (img.complete && img.naturalWidth === 0) {
+          showFallback();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
